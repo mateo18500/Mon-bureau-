@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bureau Fictif - Sénior Connect</title>
+  <style>
+    body {
+      margin: 0;
+  padding: 0;
+  background-color: black; /* fond noir */
+  background-image: url('logo.png'); /* logo */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 30%; /* adapte à la taille du logo */
+  font-family: Arial, sans-serif;
+  color: white;
+  height: 100vh;
+  overflow: hidden;
+    }
+
+    #desktop {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .icon {
+      text-align: center;
+      margin: 10px;
+      cursor: pointer;
+      width: 80px;
+    }
+
+    .icon img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+    }
+
+    #taskbar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #202020;
+      color: white;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #start-btn {
+      background: #0078d7;
+      color: white;
+      border: none;
+      padding: 5px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #clock {
+      font-size: 16px;
+    }
+
+    #start-menu {
+      position: fixed;
+      bottom: 40px;
+      left: 10px;
+      background: #333;
+      color: white;
+      display: none;
+      border: 1px solid #555;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    #start-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #start-menu li {
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    #start-menu li:hover {
+      background: #555;
+    }
+
+    .window {
+      display: none;
+      position: fixed;
+      top: 100px;
+      left: 100px;
+      background: white;
+      color: black;
+      border: 2px solid #333;
+      width: 320px;
+      z-index: 10;
+      border-radius: 6px;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .window-header {
+      background: #0078d7;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .window-content {
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="desktop">
+    <div class="icon" ondblclick="openWindow('documents')">
+      <img src="https://img.icons8.com/fluency/96/folder-invoices.png" alt="Documents">
+      <span>Documents</span>
+    </div>
+    <div class="icon" ondblclick="window.open('https://www.google.fr', '_blank')">
+      <img src="https://img.icons8.com/color/96/internet--v1.png" alt="Internet">
+      <span>Internet</span>
+    </div>
+    <div class="icon" ondblclick="openWindow('recycle')">
+      <img src="https://img.icons8.com/color/96/recycle-bin.png" alt="Corbeille">
+      <span>Corbeille</span>
+    </div>
+  </div>
+
+  <div id="taskbar">
+    <button id="start-btn" onclick="toggleStartMenu()">🟦 Démarrer</button>
+    <div id="clock">12:00</div>
+  </div>
+
+  <div id="start-menu">
+    <ul>
+      <li onclick="openWindow('documents')">📁 Mes Documents</li>
+      <li onclick="window.open('https://www.google.fr', '_blank')">🌐 Navigateur</li>
+      <li onclick="openWindow('recycle')">🗑️ Corbeille</li>
+    </ul>
+  </div>
+
+  <div class="window" id="documents-window">
+    <div class="window-header">
+      Mes Documents
+      <button onclick="closeWindow('documents')">✖</button>
+    </div>
+    <div class="window-content">Voici le contenu du dossier Documents.</div>
+  </div>
+
+  <div class="window" id="recycle-window">
+    <div class="window-header">
+      Corbeille
+      <button onclick="closeWindow('recycle')">✖</button>
+    </div>
+    <div class="window-content">La corbeille est vide.</div>
+  </div>
+
+  <script>
+    function toggleStartMenu() {
+      const menu = document.getElementById("start-menu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function openWindow(name) {
+      document.getElementById(name + "-window").style.display = "block";
+      document.getElementById("start-menu").style.display = "none";
+    }
+
+    function closeWindow(name) {
+      document.getElementById(name + "-window").style.display = "none";
+    }
+
+    function updateClock() {
+      const clock = document.getElementById("clock");
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      clock.textContent = h + ':' + m;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
